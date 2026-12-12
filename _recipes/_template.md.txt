@@ -1,0 +1,21 @@
+---
+title: Recipe Name
+serves: 4
+time: 45 minutes
+tags: [tag1, tag2]
+---
+One line about the dish.
+
+## Ingredients
+
+- item
+- item
+
+## Method
+
+1. Step one.
+2. Step two.
+
+## Notes
+
+- Tips, swaps, mistakes to avoid.

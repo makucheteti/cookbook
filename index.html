@@ -1,0 +1,37 @@
+---
+layout: default
+title: Recipes
+---
+<h1>Recipes</h1>
+<input id="search" type="search" placeholder="Search recipes or tags..." aria-label="Search recipes">
+
+<ul class="recipe-list" id="recipe-list">
+  {% assign sorted = site.recipes | sort: "title" %}
+  {% for recipe in sorted %}
+  <li data-text="{{ recipe.title | downcase }} {{ recipe.tags | join: ' ' | downcase }}">
+    <a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a>
+    <span class="meta">
+      {% if recipe.time %}{{ recipe.time }}{% endif %}
+      {% if recipe.serves %} · serves {{ recipe.serves }}{% endif %}
+    </span>
+    {% if recipe.tags %}<span class="tags">{% for tag in recipe.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p id="empty" hidden>No recipes match that search.</p>
+
+<script>
+  const search = document.getElementById('search');
+  const items = [...document.querySelectorAll('#recipe-list li')];
+  const empty = document.getElementById('empty');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach(li => {
+      const match = li.dataset.text.includes(q);
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    empty.hidden = shown !== 0;
+  });
+</script>

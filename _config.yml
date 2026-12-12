@@ -1,0 +1,18 @@
+title: My Cookbook
+description: Recipes I actually cook.
+
+# If your repo is NOT named <username>.github.io, set this to "/<repo-name>"
+# e.g. baseurl: "/cookbook"
+baseurl: ""
+
+collections:
+  recipes:
+    output: true
+    permalink: /recipes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: recipes
+    values:
+      layout: recipe
