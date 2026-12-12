@@ -3,7 +3,7 @@ description: Recipes I actually cook.
 
 # If your repo is NOT named <username>.github.io, set this to "/<repo-name>"
 # e.g. baseurl: "/cookbook"
-baseurl: ""
+baseurl: "/cookbook"
 
 collections:
   recipes:
